@@ -1,0 +1,49 @@
+.discount-percentage-badge {
+  color: #d63638;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+.woocommerce-cart-form__cart-item .product-price del,
+.woocommerce-cart-form__cart-item .product-subtotal del {
+  color: #999;
+  margin-right: 5px;
+}
+
+/* Estilos para mini-carrito */
+.widget_shopping_cart_content .mini_cart_item del {
+  color: #999;
+  margin-right: 5px;
+}
+
+.widget_shopping_cart_content .mini_cart_item .discount-percentage-badge {
+  font-size: 0.8em;
+}
+
+.categories-container {
+  max-height: 150px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-top: 5px;
+}
+
+.category-checkbox {
+  display: block;
+  margin: 5px 0;
+}
+
+span.previous-price,
+span.previous-total-price {
+  text-decoration: line-through;
+}
+
+.informative-discount {
+  color: #808080;
+  padding-left: 10px;
+}
+
+.discount-badge {
+  color: #808080;
+  padding-left: 10px;
+}

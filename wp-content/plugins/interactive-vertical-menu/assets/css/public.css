@@ -1,0 +1,376 @@
+.ivm-menu-wrapper {
+  position: relative;
+  display: inline-block;
+  /* Variables personalizadas para el posicionamiento consistente */
+  --overlay-top-offset: 7px;
+}
+
+/* Trigger button styles */
+.ivm-trigger-button {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  justify-content: center;
+  z-index: 1000;
+  background-color: var(--e-global-color-secondary) !important;
+  padding: 10px 20px !important;
+  border-radius: 18px !important;
+  color: var(--e-global-color-text) !important;
+  width: 100%;
+  height: 42px;
+  border: none;
+}
+
+.ivm-trigger-button:hover {
+  background: #f8f9fa;
+}
+
+.ivm-trigger-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 30px;
+}
+
+.ivm-trigger-arrow {
+  margin-left: 30px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--e-global-color-text);
+  border-bottom: 2px solid var(--e-global-color-text);
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+}
+
+.ivm-active .ivm-trigger-arrow {
+  transform: rotate(-135deg);
+  margin-top: 8px;
+}
+
+/* Overlay para el fondo negro transparente */
+.ivm-overlay {
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Estilos base para todos los tamaños de pantalla */
+.ivm-overlay.ivm-overlay-active {
+  opacity: 1;
+  visibility: visible;
+  top: calc(var(--button-bottom-position) + var(--overlay-top-offset));
+}
+
+.ivm-container {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  z-index: 1000;
+  top: calc(100% + var(--overlay-top-offset));
+  left: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: top;
+  transform: scaleY(0) translateY(-20px);
+  height: 0;
+}
+
+.ivm-container.ivm-active {
+  display: flex;
+  align-items: flex-start;
+  opacity: 1;
+  visibility: visible;
+  transform: scaleY(1) translateY(0);
+  height: 864px;
+}
+
+.ivm-menu-level {
+  position: relative;
+  width: 320px;
+  height: var(--submenu-height);
+  background: #fff;
+  border-right: 1px solid #e6e6e6;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  transform-origin: left;
+}
+
+.ivm-menu-title {
+  padding: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #e6e6e6;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  font-size: 18px;
+  max-height: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+}
+
+.ivm-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  height: calc(500px - 50px);
+  overflow: visible;
+  position: relative;
+}
+
+/* Eliminar marcas de lista para todos los niveles */
+.ivm-menu,
+.ivm-menu ul,
+.ivm-submenu {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.ivm-menu-item {
+  position: relative;
+  box-shadow: 0 -1px 0 0 #e6e6e6 inset;
+  transition: background-color 0.2s ease;
+}
+
+.ivm-menu-item:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.ivm-menu-link {
+  display: flex;
+  align-items: center;
+  padding: 10px 25px 10px 15px;
+  color: #333333;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.ivm-menu-link:hover {
+  background-color: #f8f9fa;
+  color: var(--e-global-color-primary) !important;
+}
+
+.ivm-has-children > .ivm-menu-link:after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--e-global-color-text);
+  border-bottom: 2px solid var(--e-global-color-text);
+  transform: rotate(-45deg);
+  position: absolute;
+  right: 25px;
+  transition: transform 0.3s ease;
+}
+.ivm-has-children > .ivm-menu-link:hover:after {
+  border-right: 2px solid var(--e-global-color-primary);
+  border-bottom: 2px solid var(--e-global-color-primary);
+}
+
+.ivm-submenu-wrapper {
+  position: absolute;
+  left: 100%;
+  display: none;
+  background: #fff;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease-in-out;
+  /* Fijamos la altura para todos los submenús */
+  height: var(--submenu-height);
+}
+
+/* Las posiciones top de los submenús se controlan dinámicamente desde JavaScript */
+/* Nota: Los selectores se mantienen aquí para documentación pero los estilos se aplican en JS */
+.ivm-submenu-wrapper.ivm-level-1,
+.ivm-submenu-wrapper.ivm-level-2,
+.ivm-submenu-wrapper.ivm-level-3,
+.ivm-submenu-wrapper.ivm-level-4 {
+  position: absolute; /* Aseguramos la posición absoluta */
+}
+
+.ivm-active > .ivm-submenu-wrapper {
+  display: block;
+}
+
+/* Estilos específicos para cada nivel */
+.ivm-level-0 {
+  z-index: 1;
+}
+.ivm-level-1 {
+  z-index: 2;
+}
+.ivm-level-2 {
+  z-index: 3;
+}
+.ivm-level-3 {
+  z-index: 4;
+}
+
+.ivm-level-1,
+.ivm-level-2,
+.ivm-level-3 {
+  position: absolute;
+  left: 100%;
+  /* top se controla dinámicamente desde JavaScript */
+  transform: scaleX(0) translateX(-30px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: left;
+}
+
+.ivm-level-1.ivm-active,
+.ivm-level-2.ivm-active,
+.ivm-level-3.ivm-active,
+.ivm-menu-item:hover > .ivm-level-1,
+.ivm-menu-item:hover > .ivm-level-2,
+.ivm-menu-item:hover > .ivm-level-3 {
+  transform: scaleX(1) translateX(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.ivm-has-children:hover > .ivm-level-1,
+.ivm-has-children:hover > .ivm-level-2,
+.ivm-has-children:hover > .ivm-level-3 {
+  transform: scaleX(1) translateX(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (min-width: 768px) {
+  span.ivm-back-button.ivm-mobile-only {
+    display: none !important;
+  }
+}
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .ivm-menu-level,
+  .ivm-submenu-wrapper {
+    width: 100%;
+  }
+
+  .ivm-submenu-wrapper {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 1001;
+  }
+
+  /* Asegurar que los elementos móviles solo se muestren en móvil */
+  .ivm-mobile-only {
+    display: inline-flex !important;
+  }
+
+  .ivm-back-button {
+    cursor: pointer;
+    margin-right: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ivm-back-button svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.2s ease;
+  }
+
+  .ivm-back-button:hover svg {
+    transform: translateX(-3px);
+  }
+  .ivm-menu-wrapper {
+    width: 100%;
+  }
+  .ivm-container {
+    width: 100%;
+  }
+  .ivm-trigger-button {
+    justify-content: space-between;
+  }
+  .ivm-container.ivm-active,
+  .ivm-submenu-wrapper.ivm-level-1,
+  .ivm-submenu-wrapper.ivm-level-2,
+  .ivm-submenu-wrapper.ivm-level-3,
+  .ivm-submenu-wrapper.ivm-level-4 {
+    height: 100vh;
+  }
+}
+
+/* Theme variations */
+.ivm-theme-dark {
+  background: #333;
+}
+
+.ivm-theme-dark .ivm-menu-title {
+  background: #444;
+  color: #fff;
+  border-bottom-color: #555;
+}
+
+.ivm-theme-dark .ivm-menu-link {
+  color: #fff;
+}
+
+.ivm-theme-dark .ivm-menu-item {
+  border-bottom-color: #444;
+}
+
+.ivm-theme-dark .ivm-menu-link:hover {
+  background-color: #444;
+}
+
+/* Loading state */
+.ivm-loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/*Ajustes para posicionamiento uniforme*/
+.ivm-level-1 .ivm-menu-level,
+.ivm-level-2 .ivm-menu-level,
+.ivm-level-3 .ivm-menu-level {
+  height: var(--submenu-height);
+}
+
+/* Estilos para los iconos SVG */
+.ivm-menu-icon {
+  display: inline-block;
+  margin-right: 10px;
+  width: 57px;
+  height: 49px;
+}
+
+.ivm-menu-icon svg {
+  width: 100%;
+  height: 100%;
+  vertical-align: middle;
+}
+
+/* Restaurar el icono > */
+.ivm-menu-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  font-weight: 500;
+  height: 64px;
+}
+
+.ivm-menu-item.has-children > .ivm-menu-link:after {
+  content: ">";
+}

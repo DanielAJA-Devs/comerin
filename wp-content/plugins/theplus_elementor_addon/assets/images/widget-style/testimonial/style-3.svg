@@ -1,0 +1,22 @@
+<svg width="250" height="160" viewBox="0 0 250 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="36" y="21" width="178" height="118" rx="3" fill="#E8E8E8"/>
+<rect x="36" y="21" width="178" height="118" rx="3" stroke="#A7A7A7" stroke-width="2"/>
+<rect x="51" y="36" width="148" height="4.25" fill="#D9D9D9"/>
+<rect x="51" y="47.25" width="148" height="4.25" fill="#D9D9D9"/>
+<rect x="51" y="58.5" width="148" height="4.25" fill="#D9D9D9"/>
+<rect x="51" y="69.75" width="80" height="4.25" fill="#D9D9D9"/>
+<rect x="51" y="86" width="80" height="2" fill="#646464"/>
+<g clip-path="url(#clip0_3375_1496)">
+<rect x="51" y="100" width="24" height="24" rx="12" fill="#E8E8E8"/>
+<path d="M70 123V121C70 119.939 69.5786 118.922 68.8284 118.172C68.0783 117.421 67.0609 117 66 117H60C58.9391 117 57.9217 117.421 57.1716 118.172C56.4214 118.922 56 119.939 56 121V123" stroke="#A7A7A7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 114C65.2091 114 67 112.209 67 110C67 107.791 65.2091 106 63 106C60.7909 106 59 107.791 59 110C59 112.209 60.7909 114 63 114Z" stroke="#A7A7A7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="52" y="101" width="22" height="22" rx="11" stroke="#A7A7A7" stroke-width="2"/>
+<rect x="81" y="105" width="28" height="6" fill="#646464"/>
+<rect x="81" y="115" width="52" height="4" fill="#A7A7A7"/>
+<defs>
+<clipPath id="clip0_3375_1496">
+<rect x="51" y="100" width="24" height="24" rx="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>

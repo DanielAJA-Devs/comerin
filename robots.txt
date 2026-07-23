@@ -1,0 +1,33 @@
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Disallow: /wp-content/uploads/wc-logs/
+Disallow: /wp-content/uploads/woocommerce_transient_files/
+Disallow: /wp-content/uploads/woocommerce_uploads/
+Disallow: /*?add-to-cart=
+Disallow: /*?*add-to-cart=
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+# Bloquear URLs de filtros de producto (Filter Everything Pro)
+# Evita que los bots rastreen millones de combinaciones de filtros
+Disallow: *filtro-color-producto*
+Disallow: *filtro-ancho-mm*
+Disallow: *filtro-material*
+Disallow: *filtro-adhesivo*
+Disallow: *filtro-categorias*
+
+# Bloquear otros posibles parámetros de filtros por seguridad
+Disallow: *?filter_*
+Disallow: *&filter_*
+
+# Evitar rastreo de páginas técnicas sin valor SEO
+Disallow: /carrito/
+Disallow: /finalizar-compra/
+Disallow: /mi-cuenta/
+Disallow: /resumen-de-la-compra/
+
+# START YOAST BLOCK ADAPTADO
+# (mantenemos el sitemap de Yoast)
+Sitemap: https://comerin.com/sitemap_index.xml
+LLMs: https://comerin.com/llms.txt
+# END YOAST BLOCK ADAPTADO

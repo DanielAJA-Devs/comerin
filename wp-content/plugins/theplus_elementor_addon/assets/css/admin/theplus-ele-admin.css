@@ -1,0 +1,37 @@
+/* Woocommerce Custom Field Preview Css */
+.tp-color-preview{width:30px;height:30px}.tp-meta-image-field-wrapper{display:table}.tp-meta-image-field-wrapper .button-wrapper{margin-left:10px;display:table-cell;vertical-align:top}.tp-meta-image-field-wrapper .image-preview{display:table-cell;width:60px;padding-right:10px}.tp-meta-image-field-wrapper .button-wrapper button{margin:5px 0;display:block}#tp-meta-preview{width:30px}
+
+/**Full width input for display condition number field**/
+.tp-full-width-control input{width: 100%;}
+/**Full width input for display condition number field**/
+
+/* social feed and review button facebook start */
+.tp-review-fb-btn .tp-review-fb-button,
+.tp-beach-fb-btn .tp-beach-fb-button{width:100%;color:#fff;background:#3b5998cf;padding:10px;font-size:14px;text-align:center;display:inline-flex;text-decoration:none;cursor:pointer;border-radius:50px;transform:scale(.99);align-items:center;justify-content:center}
+.tp-review-fb-btn .tp-review-fb-button i.fa.fa-facebook-official,
+.tp-beach-fb-btn .tp-beach-fb-button i.fa.fa-facebook-official{margin-right:10px;font-size:20px}
+.tp-review-fb-btn .tp-review-fb-button:hover,
+.tp-beach-fb-btn .tp-beach-fb-button:hover,
+.tp-feed-IG-btn .tp-beach-IG-button:hover{transform:scale(1);background:#3b5998}
+
+/* button facebook End */
+
+.tp-feed-delete-transient-btn,.tp-SReview-delete-transient-btn,.tp-table-delete-transient-btn{display:flex;justify-content:space-between;align-items:center}.tp-feed-delete-transient,.tp-SReview-delete-transient,.tp-table-delete-transient{color:#fff!important;background:#93003ccf;padding:10px;text-align:center;display:inline-flex;font-size:12px;text-decoration:none;cursor:pointer;border-radius:50px;transform:scale(.99);align-items:center;justify-content:center;outline:none}.tp-feed-delete-transient:hover,.tp-SReview-delete-transient:hover,.tp-table-delete-transient:hover{transform:scale(1);background:#93003c}.tp-feed-delete-transient svg,.tp-SReview-delete-transient svg,.tp-table-delete-transient svg{width:28px;height:28px}body.elementor-panel-loading #elementor-panel-state-loading .theplus-bk-ele-spinner-main{position:absolute;transition:all .3s linear;margin-top:125px;color:#5A5A5A;background:#F3F4F6;padding:15px;text-align:center;font-size:12px}body.elementor-panel-loading #elementor-panel-state-loading .theplus-bk-ele-spinner-main a.theplus-bk-ele-spinner-info{color:#93003C;font-size:10px;text-decoration:underline;padding-top:15px!important;line-height:2.5;letter-spacing:1px;text-transform:uppercase}.elementor-control-direction_dots span.elementor-switch-label{overflow:hidden}
+
+/**Docs link Section*/
+.tp-docs-link{color: var(--e-a-color-txt-accent);}.tp-docs-link:hover{color:#2563eb!important;border-color:transparent!important}
+
+/** Caching plugin update Notice */
+.tp-update-notice{display:flex;gap:20px;padding:15px 10px;align-items:center;}.tp-update-notice p{font-weight:600;}button.tp-freeupdate-btn.button.button-primary{width:90px;height:35px;}
+
+/** Form Submission Admin Css Start*/
+.tpae-unread-submission td {
+    font-weight: 700;
+}
+.tpae-unread-submission td .row-actions{
+    font-weight: 400;
+}
+.tpae-submission-export-btn{
+    margin-left: 10px;
+}
+/** Form Submission Admin Css End*/

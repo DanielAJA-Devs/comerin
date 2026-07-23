@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>404 - Página no encontrada</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 60px; }
+        h1 { font-size: 28px; color: #333; }
+        p  { color: #666; }
+        a  { color: #0073aa; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>404 - Página no encontrada</h1>
+    <p>La página que buscas no existe o ha sido movida.</p>
+    <p><a href="https://comerin.com/">Ir a la página principal</a></p>
+</body>
+</html>

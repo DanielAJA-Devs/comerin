@@ -1,0 +1,308 @@
+# BEGIN Imagify: webp file type
+<IfModule mod_mime.c>
+	AddType image/webp .webp
+</IfModule>
+# END Imagify: webp file type
+
+# BEGIN Imagify: avif file type
+<IfModule mod_mime.c>
+	AddType image/avif .avif
+</IfModule>
+# END Imagify: avif file type
+
+# BEGIN All In One WP Security
+#AIOWPS_BASIC_HTACCESS_RULES_START
+<Files .htaccess>
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+Order deny,allow
+Deny from all
+</IfModule>
+</Files>
+ServerSignature Off
+LimitRequestBody 104857600
+<Files wp-config.php>
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+Order deny,allow
+Deny from all
+</IfModule>
+</Files>
+#AIOWPS_BASIC_HTACCESS_RULES_END
+# END All In One WP Security
+
+# BEGIN LSCACHE
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+<IfModule LiteSpeed>
+RewriteEngine on
+CacheLookup on
+RewriteRule .* - [E=Cache-Control:no-autoflush]
+RewriteRule litespeed/debug/.*\.log$ - [F,L]
+RewriteRule \.litespeed_conf\.dat - [F,L]
+
+### marker ASYNC start ###
+RewriteCond %{REQUEST_URI} /wp-admin/admin-ajax\.php
+RewriteCond %{QUERY_STRING} action=async_litespeed
+RewriteRule .* - [E=noabort:1]
+### marker ASYNC end ###
+
+### marker MOBILE start ###
+RewriteCond %{HTTP_USER_AGENT} Mobile|Android|Silk/|Kindle|BlackBerry|Opera\ Mini|Opera\ Mobi [NC]
+RewriteRule .* - [E=Cache-Control:vary=%{ENV:LSCACHE_VARY_VALUE}+ismobile]
+### marker MOBILE end ###
+
+### marker WEBP start ###
+RewriteCond %{HTTP_ACCEPT} image/webp [OR]
+RewriteCond %{HTTP_USER_AGENT} iPhone\ OS\ (1[4-9]|[2-9][0-9]) [OR]
+RewriteCond %{HTTP_USER_AGENT} Firefox/([6-9][0-9]|[1-9][0-9]{2,})
+RewriteRule .* - [E=Cache-Control:vary=%{ENV:LSCACHE_VARY_VALUE}+webp]
+### marker WEBP end ###
+
+### marker DROPQS start ###
+CacheKeyModify -qs:fbclid
+CacheKeyModify -qs:gclid
+CacheKeyModify -qs:utm*
+CacheKeyModify -qs:_ga
+### marker DROPQS end ###
+
+</IfModule>
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+# END LSCACHE
+# BEGIN NON_LSCACHE
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+### marker BROWSER CACHE start ###
+<IfModule mod_expires.c>
+ExpiresActive on
+ExpiresByType application/pdf A31557600
+ExpiresByType image/x-icon A31557600
+ExpiresByType image/vnd.microsoft.icon A31557600
+ExpiresByType image/svg+xml A31557600
+
+ExpiresByType image/jpg A31557600
+ExpiresByType image/jpeg A31557600
+ExpiresByType image/png A31557600
+ExpiresByType image/gif A31557600
+ExpiresByType image/webp A31557600
+ExpiresByType image/avif A31557600
+
+ExpiresByType video/ogg A31557600
+ExpiresByType audio/ogg A31557600
+ExpiresByType video/mp4 A31557600
+ExpiresByType video/webm A31557600
+
+ExpiresByType text/css A31557600
+ExpiresByType text/javascript A31557600
+ExpiresByType application/javascript A31557600
+ExpiresByType application/x-javascript A31557600
+
+ExpiresByType application/x-font-ttf A31557600
+ExpiresByType application/x-font-woff A31557600
+ExpiresByType application/font-woff A31557600
+ExpiresByType application/font-woff2 A31557600
+ExpiresByType application/vnd.ms-fontobject A31557600
+ExpiresByType font/ttf A31557600
+ExpiresByType font/otf A31557600
+ExpiresByType font/woff A31557600
+ExpiresByType font/woff2 A31557600
+
+</IfModule>
+### marker BROWSER CACHE end ###
+
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+# END NON_LSCACHE
+# This file was updated by Duplicator Pro on 2025-07-29 16:32:32.
+# See the original_files_ folder for the original source_site_htaccess file.
+AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
+
+# /home/comerin/public_html/.htaccess  (haz copia primero)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 2.a) No permitir que bots (incluido meta-externalagent) llamen a endpoints PHP caros
+RewriteCond %{HTTP_USER_AGENT} (meta-externalagent|ahrefs|mj12|semrush|bingbot|googleother) [NC]
+RewriteCond %{REQUEST_URI} ^/(wp-admin/admin-ajax\.php|wp-json|wp-cron\.php) [NC]
+RewriteRule ^ - [F]
+
+# 2.b) Bloquear admin-ajax solo al crawler de Meta (más fino aún)
+RewriteCond %{HTTP_USER_AGENT} meta-externalagent [NC]
+RewriteCond %{REQUEST_URI} ^/wp-admin/admin-ajax\.php$ [NC]
+RewriteRule ^ - [F]
+</IfModule>
+
+# Bloquea add-to-cart por GET solo a bots/crawlers (usuarios reales OK)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} GET
+RewriteCond %{QUERY_STRING} (^|&)add-to-cart=\d+ [NC]
+RewriteCond %{HTTP_USER_AGENT} (bot|crawl|spider|ahrefs|mj12|semrush|bingbot|googleother|meta-externalagent|facebook|facebot) [NC]
+RewriteRule ^ - [F]
+</IfModule>
+
+# BEGIN WordPress
+# Las directivas (líneas) entre «BEGIN WordPress» y «END WordPress» son
+# generadas dinámicamente y solo deberían ser modificadas mediante filtros de WordPress.
+# Cualquier cambio en las directivas que hay entre esos marcadores serán sobrescritas.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+
+# END WordPress
+
+# BEGIN LiteSpeed
+# Las directivas (líneas) entre «BEGIN LiteSpeed» y «END LiteSpeed» son
+# generadas dinámicamente y solo deberían ser modificadas mediante filtros de WordPress.
+# Cualquier cambio en las directivas que hay entre esos marcadores serán sobrescritas.
+<IfModule Litespeed>
+	SetEnv noabort 1
+</IfModule>
+# END LiteSpeed
+
+# Begin AIOWPSEC Firewall
+<IfModule LiteSpeed>
+php_value auto_prepend_file '/home/comerin/public_html/aios-bootstrap.php'
+</IfModule>
+<IfModule lsapi_module>
+php_value auto_prepend_file '/home/comerin/public_html/aios-bootstrap.php'
+</IfModule>
+
+# Redirecciones SNS 15/09
+
+Redirect 301 /recicla-el-soporte-de-tus-etiquetas/ https://comerin.com/reciclaje-de-soporte/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiquetas-personalizadas/ https://comerin.com/etiquetas_adhesivas_personalizadas/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiquetas-personalizadas/logistica-y-transporte/ https://comerin.com/sector/logistica-y-transporte/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiquetas-personalizadas/industria-quimica/ https://comerin.com/sector/industria-quimica/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiquetas-personalizadas/alimentacion/ https://comerin.com/sector/alimentacion/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiquetas-personalizadas/cuidado-del-hogar/ https://comerin.com/sector/cuidado-del-hogar/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiquetas-personalizadas/cosmetica-y-perfumeria/ https://comerin.com/sector/cosmetica-y-perfumeria/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiquetas-personalizadas/farmacia/ https://comerin.com/sector/farmacia/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiquetas-personalizadas/bebidas-y-licores/ https://comerin.com/sector/bebidas-y-licores/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiquetas-personalizadas/seguridad/ https://comerin.com/sector/seguridad/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiquetas-personalizadas/promociones-y-marketing-2/ https://comerin.com/sector/promociones-y-marketing/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/cinta-transfer-o-ribbon/ https://comerin.com/cinta-ribbon/
+Redirect 301 /tiendaweb/cintas-adhesivas/cintas-adhesivas-personalizadas/ https://comerin.com/productos-personaliza/cinta-adhesiva-personalizada/
+Redirect 301 /tiendaweb/cintas-adhesivas/cintas-de-balizamiento/cinta-balizamiento-personalizada/ https://comerin.com/productos-personaliza/cinta-de-balizamiento-personalizada/
+Redirect 301 /papel-engomado-perzonalizado/ https://comerin.com/productos-personaliza/papel-engomado/
+Redirect 301 /precintos-de-seguridad-personalizados/ https://comerin.com/productos-personaliza/precintos-de-seguridad/
+Redirect 301 /tiendaweb/material-de-embalaje/fleje-y-paletizacion/flejes/fleje-automatico-2/ https://comerin.com/productos-personaliza/fleje-automatico/
+Redirect 301 /tiendaweb/material-de-embalaje/fleje-y-paletizacion/film-estirable/film-personalizado/ https://comerin.com/productos-personaliza/film-personalizado/
+Redirect 301 /papel-eco/ https://comerin.com/reciclaje-de-soporte/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/ https://comerin.com/categoria-productos/etiquetas-adhesivas/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiqueta-adr/ https://comerin.com/categoria-productos/etiquetas-adhesivas/etiqueta-adhesiva/etiqueta-adr/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiqueta-de-seguridad/ https://comerin.com/categoria-productos/etiquetas-adhesivas/etiqueta-adhesiva/etiquetas-de-seguridad/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiqueta-de-seguridad/etiqueta-de-seguridad-void/ https://comerin.com/categoria-productos/etiquetas-adhesivas/etiqueta-adhesiva/etiquetas-de-seguridad/void/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiqueta-de-seguridad/etiqueta-de-seguridad-ultradestructible/ https://comerin.com/categoria-productos/etiquetas-adhesivas/etiqueta-adhesiva/etiquetas-de-seguridad/ultradestructible/
+Redirect 301 /categoria-producto/etiquetas-adhesivas/etiquetas-adhesivas-etiquetas-adhesivas/etiqueta-seguridad/void-numerada/ https://comerin.com/categoria-productos/etiquetas-adhesivas/etiqueta-adhesiva/etiquetas-de-seguridad/void-numeradas/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiqueta-de-seguridad/etiquetas-de-seguridad-antihurto/ https://comerin.com/categoria-productos/etiquetas-adhesivas/etiqueta-adhesiva/etiquetas-de-seguridad/anti-hurto/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiqueta-laser/ https://comerin.com/categoria-productos/etiquetas-adhesivas/etiqueta-adhesiva/etiquetas-laser/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiquetadora-manual/ https://comerin.com/categoria-productos/etiquetas-adhesivas/etiqueta-adhesiva/etiquetas-para-etiquetadora-manual/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/expedicion/ https://comerin.com/categoria-productos/etiquetas-adhesivas/etiqueta-adhesiva/etiquetas-expedicion/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/ https://comerin.com/categoria-productos/etiquetas-adhesivas/impresoras-y-ribbon/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/impresoras-transferencia-termica/ https://comerin.com/categoria-productos/etiquetas-adhesivas/impresoras-y-ribbon/impresoras-transferencia-termica-godex/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/cinta-transfer-o-ribbon/ https://comerin.com/categoria-productos/etiquetas-adhesivas/impresoras-y-ribbon/cinta-ribbon-compatibles/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/etiquetadoras-open/ https://comerin.com/categoria-productos/etiquetas-adhesivas/etiquetadoras-y-consumibles-open/etiquetadoras-open/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/etiquetadoras-open/consumible-open/ https://comerin.com/categoria-productos/etiquetas-adhesivas/etiquetadoras-y-consumibles-open/consumible-open/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/lectores-de-codigo-de-barras/ https://comerin.com/categoria-productos/etiquetas-adhesivas/lectores-codigos-de-barras/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/aplicadores-automaticos/ https://comerin.com/categoria-productos/etiquetas-adhesivas/aplicadores-automaticos/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/rebobinadores-de-etiquetas/ https://comerin.com/categoria-productos/etiquetas-adhesivas/rebobinadores-de-etiquetas/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/dispensadores-de-etiquetas/ https://comerin.com/categoria-productos/etiquetas-adhesivas/dispensadores-de-etiquetas/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/dispensadores-de-etiquetas/aplicadores-manuales-towa/ https://comerin.com/categoria-productos/etiquetas-adhesivas/dispensadores-de-etiquetas/dispensadores-manuales-towa/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/dispensadores-de-etiquetas/dispensadores-sobremesa-o-pared/ https://comerin.com/categoria-productos/etiquetas-adhesivas/dispensadores-de-etiquetas/dispensadores-sobremesa-o-pared/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/desbobinador-godex/ https://comerin.com/categoria-productos/etiquetas-adhesivas/desbobinador-de-etiquetas/
+Redirect 301 /tiendaweb/cintas-adhesivas/ https://comerin.com/categoria-productos/cintas-adhesivas/
+Redirect 301 /tiendaweb/cintas-adhesivas/cintas-de-embalaje-anonimas/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-embalaje-anonimas/
+Redirect 301 /tiendaweb/cintas-adhesivas/cintas-de-embalaje-anonimas/polipropileno/
+Redirect 301 /tiendaweb/cintas-adhesivas/cintas-de-embalaje-anonimas/cintas-anonimas-pvc/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-embalaje-anonimas/pvc/
+Redirect 301 /tiendaweb/cintas-adhesivas/cintas-de-embalaje-anonimas/cintas-anonimas-papel-kraft/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-embalaje-anonimas/papel-kraft/
+Redirect 301 /tiendaweb/cintas-adhesivas/cintas-de-embalaje-anonimas/cintas-anonimas-papel-kraft-reforzado/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-embalaje-anonimas/papel-kraft-reforzado/
+Redirect 301 /tiendaweb/cintas-adhesivas/cintas-técnicas/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-adhesivas-tecnicas/
+Redirect 301 /categoria-producto/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-americana/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-americana/
+Redirect 301 /categoria-producto/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-doble-cara/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-doble-cara/
+Redirect 301 /categoria-producto/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-seguridad-void/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-de-seguridad-void/
+Redirect 301 /categoria-producto/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-senalizacion/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-de-senalizacion/
+Redirect 301 /categoria-producto/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-distanciamiento-personal/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-de-distanciamiento-personal/
+Redirect 301 /categoria-producto/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-adhesiva-pvc-colores/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-pvc-colores/
+Redirect 301 /categoria-producto/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-adhesiva-polipropileno-colores/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-polipropileno-colores/
+Redirect 301 /tiendaweb/cintas-adhesivas/dispensadores-de-cinta/ https://comerin.com/categoria-productos/cintas-adhesivas/dispensadores-de-cinta-adhesiva/
+Redirect 301 /tiendaweb/cintas-adhesivas/cintas-de-balizamiento/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-de-balizamiento/
+Redirect 301 /tiendaweb/cintas-adhesivas/cintas-de-balizamiento/cinta-balizamiento-estandar/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-de-balizamiento/cinta-de-balizamiento-estandar/
+Redirect 301 /tiendaweb/cintas-adhesivas/cintas-de-balizamiento/cinta-balizamiento-personalizada/ https://comerin.com/producto-personaliza/cinta-de-balizamiento-personalizada/
+Redirect 301 /papel-engomado/ https://comerin.com/categoria-productos/cintas-adhesivas/papel-engomado/
+Redirect 301 /papel-engomado-perzonalizado/ https://comerin.com/producto-personaliza/papel-engomado/
+Redirect 301 /categoria-producto/cintas-adhesivas/papel-engomado/dispensadores-papel-engomado/ https://comerin.com/categoria-productos/cintas-adhesivas/papel-engomado/dispensadores-papel-engomado/
+Redirect 301 /categoria-producto/material-de-embalaje/ https://comerin.com/categoria-productos/material-de-embalaje/
+Redirect 301 /categoria-producto/material-de-embalaje/fleje-y-paletizacion/film-estirable/ https://comerin.com/categoria-productos/material-de-embalaje/film-estirable/
+Redirect 301 /categoria-producto/material-de-embalaje/fleje-y-paletizacion/film-estirable/film-estirable-manual/ https://comerin.com/categoria-productos/material-de-embalaje/film-estirable/film-estirable-manual/
+Redirect 301 /tiendaweb/material-de-embalaje/fleje-y-paletizacion/film-estirable/film-personalizado/ https://comerin.com/producto-personaliza/film-personalizado/
+
+# Redirecciones SNS 16/09
+
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiquetas-adhesivas-2/ https://comerin.com/categoria-productos/etiquetas-adhesivas/
+Redirect 301 /tiendaweb/lamina-cubre-palet-140/ https://comerin.com/categoria-productos/material-de-embalaje/film-estirable/lamina-cubre-palet/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/etiquetas-adhesivas-de-transferencia-termica/ https://comerin.com/categoria-productos/etiquetas-adhesivas/etiquetas-adhesivas/etiquetas-transferencia-termica/
+Redirect 301 /tiendaweb/etiquetas-adhesivas/impresoras-y-accesorios/cinta-transfer-o-ribbon/cinta-ribbon-colores/ https://comerin.com/categoria-productos/etiquetas-adhesivas/impresoras-y-ribbon/cinta-ribbon-compatibles/cinta-ribbon-negra/
+Redirect 301 /tienda/dispensador-automatico-de-etiquetas/ https://comerin.com/categoria-productos/etiquetas-adhesivas/dispensadores-de-etiquetas/dispensadores-automaticos/
+Redirect 301 /tiendaweb/cintas-adhesivas/cintas-tecnicas/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-adhesivas-tecnicas/
+Redirect 301 /categoria-producto/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-americana/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-americana/
+Redirect 301 /categoria-producto/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-crepe-pintor/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-adhesivas-tecnicas/cinta-crepe-Pintor/
+Redirect 301 /categoria-producto/cintas-adhesivas/cintas-adhesivas-tecnicas/filamento-de-vidrio/ https://comerin.com/categoria-productos/cintas-adhesivas/cintas-adhesivas-tecnicas/filamento-de-vidrio/
+Redirect 301 /tiendaweb/mini-film-manual-transparente/ https://comerin.com/categoria-productos/material-de-embalaje/film-estirable/minifilm-manual/
+Redirect 301 /tiendaweb/film-automatica-23-micras-blanco/ https://comerin.com/categoria-productos/material-de-embalaje/film-estirable/film-automatico/
+Redirect 301 /tiendaweb/dispensador-de-film-manual-de-plastico-rojo/ https://comerin.com/categoria-productos/material-de-embalaje/film-estirable/dispensador-de-film/
+Redirect 301 /tiendaweb/lamina-cubre-palet-140/ https://comerin.com/categoria-productos/material-de-embalaje/film-estirable/lamina-cubre-palet/
+Redirect 301 /tiendaweb/fleje-acero/ https://comerin.com/categoria-productos/material-de-embalaje/flejes/fleje-de-acero/
+Redirect 301 /tiendaweb/carro-devanador-fleje-plastico/ https://comerin.com/categoria-productos/material-de-embalaje/flejes/carro-devanador-fleje/
+Redirect 301 /categoria-producto/material-de-embalaje/flejado-y-paletizacion/flejes/flejadoras/ https://comerin.com/categoria-productos/material-de-embalaje/flejes/flejadoras/
+Redirect 301 /categoria-producto/material-de-embalaje/flejado-y-paletizacion/flejes/uniones-flejes/ https://comerin.com/categoria-productos/material-de-embalaje/flejes/uniones-flejes-manual/
+Redirect 301 /categoria-producto/material-de-embalaje/relleno-y-proteccion/almohadillas/ https://comerin.com/categoria-productos/material-de-embalaje/minipakr/
+Redirect 301 /categoria-producto/material-de-embalaje/relleno-y-proteccion/almohadillas/almohadillas-mini-pakr/ https://comerin.com/categoria-productos/material-de-embalaje/minipakr/almohadillas-minipakr/
+Redirect 301 /tiendaweb/maquina-de-almohadillas-de-aire-mini-pakr/ https://comerin.com/categoria-productos/material-de-embalaje/minipakr/maquina-minipakr/
+Redirect 301 /tiendaweb/material-de-embalaje/relleno-y-proteccion/bobinas-de-burbuja/ https://comerin.com/categoria-productos/material-de-embalaje/bobinas-de-burbuja/
+Redirect 301 /tiendaweb/material-de-embalaje/relleno-y-proteccion/bobinas-de-burbuja/bobinas-de-burbuja-10mm/ https://comerin.com/categoria-productos/material-de-embalaje/bobinas-de-burbuja/bobina-de-burbuja/
+Redirect 301 /tiendaweb/material-de-embalaje/relleno-y-proteccion/bobinas-de-burbuja/dispensador-de-film-burbuja/ https://comerin.com/categoria-productos/material-de-embalaje/bobinas-de-burbuja/dispensador-de-burbuja/
+Redirect 301 /tiendaweb/material-de-embalaje/relleno-y-proteccion/bolsas-hinchables/ https://comerin.com/categoria-productos/material-de-embalaje/bolsas-hinchables/
+Redirect 301 /tiendaweb/material-de-embalaje/relleno-y-proteccion/bolsas-hinchables/bolsas-hinchables/ https://comerin.com/categoria-productos/material-de-embalaje/bolsas-hinchables/bolsas-hinchables/
+Redirect 301 /tiendaweb/pistola-de-aire-mini-jetflow-gun/ https://comerin.com/categoria-productos/material-de-embalaje/bolsas-hinchables/pistola-de-aire/
+Redirect 301 /categoria-producto/material-de-embalaje/relleno-y-proteccion/carton-ondulado/ https://comerin.com/categoria-productos/material-de-embalaje/carton-ondulado/
+Redirect 301 /tiendaweb/material-de-embalaje/relleno-y-proteccion/papel-kraft-2/ https://comerin.com/categoria-productos/material-de-embalaje/papel-kraft/
+Redirect 301 /tiendaweb/dispensador-de-papel-kraft-vertical/ https://comerin.com/categoria-productos/material-de-embalaje/papel-kraft/dispensador-de-papel-Kraft-vertical/
+Redirect 301 /tiendaweb/dispensador-de-papel-kraft-vertical/ https://comerin.com/categoria-productos/material-de-embalaje/papel-kraft/dispensador-de-papel-Kraft-vertical/
+Redirect 301 /tiendaweb/material-de-embalaje/relleno-y-proteccion/papel-kraft-2/papel-kraft/ https://comerin.com/categoria-productos/material-de-embalaje/papel-kraft/papel-kraft/
+Redirect 301 /categoria-producto/material-de-embalaje/sobres-y-bolsas/ https://comerin.com/categoria-productos/material-de-embalaje/sobres-y-bolsas/
+Redirect 301 /tiendaweb/material-de-embalaje/sobres-y-bolsas/bolsas-autocierre/ https://comerin.com/categoria-productos/material-de-embalaje/sobres-y-bolsas/bolsas/
+Redirect 301 /tiendaweb/material-de-embalaje/sobres-y-bolsas/bolsas-autocierre/bolsa-autocierre/ https://comerin.com/categoria-productos/material-de-embalaje/sobres-y-bolsas/bolsas/bolsas-autocierre/
+Redirect 301 /tiendaweb/material-de-embalaje/sobres-y-bolsas/bolsas-autocierre/bolsas-autocierre-franjas/ https://comerin.com/categoria-productos/material-de-embalaje/sobres-y-bolsas/bolsas/bolsas-autocierre-franjas/
+Redirect 301 /tiendaweb/material-de-embalaje/sobres-y-bolsas/bolsas-autocierre/bolsas-autocierre-taladro/ https://comerin.com/categoria-productos/material-de-embalaje/sobres-y-bolsas/bolsas/bolsas-autocierre-taladro/
+Redirect 301 /categoria-producto/material-de-embalaje/sobres-y-bolsas/portadocumentos-packing-list/ https://comerin.com/categoria-productos/material-de-embalaje/sobres-y-bolsas/portadocumentos-packing-list/
+Redirect 301 /tiendaweb/material-de-embalaje/sobres-y-bolsas/cell-solapa-adhesiva/ https://comerin.com/categoria-productos/material-de-embalaje/sobres-y-bolsas/bolsas-polipropileno-cell-con-solapa-adhesiva/
+Redirect 301 /categoria-producto/material-de-embalaje/sobres-y-bolsas/sobres-courier-reciclados/ https://comerin.com/categoria-productos/material-de-embalaje/sobres-y-bolsas/sobres-courier-reciclados/
+Redirect 301 /categoria-producto/material-de-embalaje/sobres-y-bolsas/sobres-carton-rigidos/ https://comerin.com/categoria-productos/material-de-embalaje/sobres-y-bolsas/sobres-carton-rigidos/
+Redirect 301 /categoria-producto/material-de-embalaje/sobres-acolchados/ https://comerin.com/categoria-productos/material-de-embalaje/sobres-y-bolsas/sobres-acolchados/
+Redirect 301 /categoria-producto/material-de-embalaje/sobres-acolchados/sobre-acolchado-con-burbuja-de-plastico/ https://comerin.com/categoria-productos/material-de-embalaje/sobres-y-bolsas/sobres-acolchados/sobres-acolchados-con-burbuja-de-plastico/
+Redirect 301 /categoria-producto/linea-eco/material-embalaje-eco/sobre-acolchado-con-burbuja-de-papel/ https://comerin.com/categoria-productos/material-de-embalaje/sobres-y-bolsas/sobres-acolchados/sobres-acolchados-con-burbuja-de-papel/
+Redirect 301 /categoria-producto/material-de-embalaje/sobres-acolchados/sobre-acolchado-con-burbuja-con-papel-corrugado/ https://comerin.com/categoria-productos/material-de-embalaje/sobres-y-bolsas/sobres-acolchados/sobres-acolchados-con-burbuja-con-papel-corrugado/
+Redirect 301 /categoria-producto/material-de-embalaje/cajas-de-carton/ https://comerin.com/categoria-productos/material-de-embalaje/cajas-de-carton/
+Redirect 301 /categoria-producto/linea-eco/ https://comerin.com/categoria-productos/linea-eco/
+Redirect 301 /categoria-producto/linea-eco/cintas-adhesivas-eco/ https://comerin.com/categoria-productos/linea-eco/cintas-adhesivas-eco/
+Redirect 301 /categoria-producto/linea-eco/cintas-adhesivas-eco/cintas-adhesivas-polipropileno-eco/ https://comerin.com/categoria-productos/linea-eco/cintas-adhesivas-eco/cintas-polipropileno-eco/
+Redirect 301 /categoria-producto/linea-eco/cintas-adhesivas-eco/cintas-adhesivas-kraft-eco/ https://comerin.com/categoria-productos/linea-eco/cintas-adhesivas-eco/cintas-kraft-eco/
+Redirect 301 /categoria-producto/linea-eco/material-embalaje-eco/ https://comerin.com/categoria-productos/linea-eco/material-de-embalaje-eco/
+Redirect 301 /categoria-producto/linea-eco/material-embalaje-eco/sobres-portadocumentos-eco/ https://comerin.com/categoria-productos/linea-eco/material-de-embalaje-eco/portadocumentos-packing-list-eco/
+Redirect 301 /categoria-producto/material-de-embalaje/sobres-y-bolsas/sobres-courier-reciclados/ https://comerin.com/categoria-productos/linea-eco/material-de-embalaje-eco/sobres-courier-reciclados/
+Redirect 301 /categoria-producto/linea-eco/sobres-acolchados-papel-eco/ https://comerin.com/categoria-productos/linea-eco/material-de-embalaje-eco/sobres-acolchados-papel-eco/
+Redirect 301 /categoria-producto/linea-eco/material-embalaje-eco/sobre-acolchado-con-burbuja-de-papel/ https://comerin.com/categoria-productos/linea-eco/material-de-embalaje-eco/sobres-acolchados-papel-ecopapel-eco/sobre-acolchado-con-burbuja-de-papel/
+Redirect 301 /categoria-producto/material-de-embalaje/sobres-acolchados/sobre-acolchado-con-burbuja-con-papel-corrugado/ https://comerin.com/categoria-productos/linea-eco/material-de-embalaje-eco/sobres-acolchados-papel-eco/sobre-acolchado-con-papel-corrugado/
+Redirect 301 /categoria-producto/linea-eco/material-embalaje-eco/almohadillas-mini-pakr-eco/ https://comerin.com/categoria-productos/linea-eco/material-de-embalaje-eco/almohadillas-mini-pakr-eco/
+Redirect 301 /categoria-producto/material-de-embalaje/sobres-y-bolsas/sobres-carton-rigidos/ https://comerin.com/categoria-productos/linea-eco/material-de-embalaje-eco/sobres-carton-rigidos-eco/
+Redirect 301 /categoria-producto/linea-eco/material-embalaje-eco/film-reciclados-eco/ https://comerin.com/categoria-productos/linea-eco/material-de-embalaje-eco/film-reciclados-eco/
+
+# End AIOWPSEC Firewall

@@ -1,0 +1,27 @@
+/*
+Theme Name: Comerin - Theme
+Theme URI: https://elementor.com/hello-theme/?utm_source=wp-themes&utm_campaign=theme-uri&utm_medium=wp-dash
+Template: hello-elementor
+Author: AJA Publicidad
+Author URI: https://elementor.com/?utm_source=wp-themes&utm_campaign=author-uri&utm_medium=wp-dash
+Description: Comerín es una empresa madrileña especializada en la fabricación de etiquetas adhesivas y soluciones de embalaje personalizadas para diversos sectores. Ofrece una amplia gama de productos, incluyendo etiquetas anónimas y personalizadas en distintos formatos y materiales, cintas adhesivas (anónimas, impresas y ecológicas), y material de embalaje como flejes, paletización, sobres y cajas de cartón. Además, cuenta con una línea ecológica que busca prácticas más sostenibles para preservar el medio ambiente.
+Tags: accessibility-ready,flexible-header,custom-colors,custom-menu,custom-logo,featured-images,rtl-language-support,threaded-comments,translation-ready
+Version: 3.1.1.1733227859
+Updated: 2024-12-03 13:10:59
+
+*/
+
+/*BOTON FINALIZAR COMPRA*/
+button.wc-block-components-button.wp-element-button.wc-block-components-checkout-place-order-button.contained {
+    color: var(--e-global-color-text);
+    background-color: var(--e-global-color-secondary);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+/*OCULTAR PRECIO DEL PLUGIN DE DESCUENTOS EN ALGUNAS CATEGORÍAS*/
+.rightpress_product_price_live_update {
+  display: none !important;
+}

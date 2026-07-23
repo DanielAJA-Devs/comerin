@@ -1,0 +1,23 @@
+# Evitar subir las fotos (ocupa gigas y bloquearía el envío a GitHub)
+wp-content/uploads/
+
+# Evitar subir carpetas de caché y temporales
+wp-content/cache/
+wp-content/et-cache/
+wp-content/minify/
+.minify/
+wp-content/upgrade/
+
+# Evitar subir backups o volcados de base de datos olvidados
+*.zip
+*.tar
+*.tar.gz
+*.sql
+*.log
+error_log
+
+# Evitar subir el archivo de configuración con la contraseña de tu Base de Datos real
+# (Recuerda que al hacer el repositorio público temporalmente, no queremos exponer contraseñas)
+wp-config.php
+wp-config_backup*
+wp-config.php.*

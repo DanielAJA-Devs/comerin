@@ -1,0 +1,95 @@
+# Copyright (C) 2024 Your Name
+# This file is distributed under the same license as the Interactive Vertical Menu plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Interactive Vertical Menu 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/interactive-vertical-menu\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2024-01-24T12:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.8.1\n"
+"X-Domain: interactive-vertical-menu\n"
+
+#: interactive-vertical-menu.php:123
+msgid "Interactive Vertical Menu"
+msgstr ""
+
+#: interactive-vertical-menu.php:124
+msgid "Interactive Menu"
+msgstr ""
+
+#: templates/admin-page.php:42
+msgid "Default Menu"
+msgstr ""
+
+#: templates/admin-page.php:46
+msgid "Select a menu"
+msgstr ""
+
+#: templates/admin-page.php:53
+msgid "Select the default menu to display when using the shortcode without specifying a menu."
+msgstr ""
+
+#: templates/admin-page.php:59
+msgid "Default Theme"
+msgstr ""
+
+#: templates/admin-page.php:63
+msgid "Default"
+msgstr ""
+
+#: templates/admin-page.php:64
+msgid "Dark"
+msgstr ""
+
+#: templates/admin-page.php:70
+msgid "Animation Speed"
+msgstr ""
+
+#: templates/admin-page.php:74
+msgid "Animation speed in milliseconds (0-1000)."
+msgstr ""
+
+#: templates/admin-page.php:79
+msgid "Colors"
+msgstr ""
+
+#: templates/admin-page.php:83
+msgid "Background Color"
+msgstr ""
+
+#: templates/admin-page.php:89
+msgid "Text Color"
+msgstr ""
+
+#: templates/admin-page.php:95
+msgid "Hover Background Color"
+msgstr ""
+
+#: templates/admin-page.php:103
+msgid "Usage Instructions"
+msgstr ""
+
+#: templates/admin-page.php:105
+msgid "To display the interactive vertical menu in your content, use the following shortcode:"
+msgstr ""
+
+#: templates/admin-page.php:108
+msgid "You can also specify a different menu and theme:"
+msgstr ""
+
+#: templates/admin-page.php:111
+msgid "If you're using Elementor, you can find the \"Interactive Vertical Menu\" widget in the widget panel."
+msgstr ""
+
+#: templates/admin-page.php:116
+msgid "Save Settings"
+msgstr ""
+
+#: templates/menu-template.php:48
+msgid "Por favor, seleccione un menú en la página de Menús de WordPress o en la configuración del plugin."
+msgstr ""

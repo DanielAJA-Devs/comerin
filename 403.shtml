@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>403 - Acceso prohibido</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 60px; }
+        h1 { font-size: 28px; color: #333; }
+        p  { color: #666; }
+        a  { color: #0073aa; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>403 - Acceso prohibido</h1>
+    <p>No tienes permiso para acceder a este recurso.</p>
+    <p><a href="https://comerin.com/">Volver a la página principal</a></p>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg width="250" height="160" viewBox="0 0 250 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2735_193)">
+<rect width="116.865" height="114.014" transform="translate(5 23.0002)" fill="#E8E8E8"/>
+<rect x="5" y="113.072" width="116.865" height="23.943" fill="#646464"/>
+<rect x="11.8408" y="119.913" width="34.2043" height="10.2613" fill="#A7A7A7"/>
+</g>
+<g clip-path="url(#clip1_2735_193)">
+<rect width="116.865" height="114.014" transform="translate(128.135 23.0005)" fill="#E8E8E8"/>
+<rect x="128.135" y="97.1099" width="116.865" height="39.905" fill="#646464"/>
+<rect x="169.181" y="103.951" width="34.2043" height="10.2613" fill="#A7A7A7"/>
+<rect x="134.976" y="118.773" width="102.613" height="4.56057" fill="#A7A7A7"/>
+<rect x="167.755" y="125.614" width="37.0546" height="4.56057" fill="#A7A7A7"/>
+</g>
+<defs>
+<clipPath id="clip0_2735_193">
+<rect width="116.865" height="114.014" fill="white" transform="translate(5 23.0002)"/>
+</clipPath>
+<clipPath id="clip1_2735_193">
+<rect width="116.865" height="114.014" fill="white" transform="translate(128.135 23.0005)"/>
+</clipPath>
+</defs>
+</svg>

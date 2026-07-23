@@ -1,0 +1,334 @@
+.wcdpc-settings-wrap {
+  padding: 20px;
+  max-width: 1200px;
+}
+
+.wcdpc-settings-section {
+  margin-bottom: 30px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.wcdpc-settings-title {
+  font-size: 1.5em;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  color: #23282d;
+}
+
+.wcdpc-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px;
+  background: #f9f9f9;
+  border: 1px solid #e5e5e5;
+  margin-bottom: 10px;
+}
+
+.wcdpc-form-row label {
+  display: inline-block;
+  margin: 0 10px;
+  font-weight: 600;
+}
+
+.wcdpc-form-row input[type="number"] {
+  width: 100px;
+  margin: 0 10px;
+}
+
+.discount-categories {
+  flex-basis: 100%;
+  margin-top: 10px;
+}
+
+.categories-container {
+  max-height: 150px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-top: 5px;
+  background: #fff;
+}
+
+.category-checkbox {
+  display: block;
+  margin: 4px 0;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+  line-height: 1.4;
+}
+
+.category-checkbox:hover {
+  background: #f0f0f0;
+  transform: translateX(2px);
+}
+
+/* Estilos para vista jerárquica */
+.categories-container.hierarchical {
+  max-height: 200px;
+}
+
+/* Indentación por niveles */
+.category-checkbox.level-0 {
+  margin-left: 0;
+  font-weight: 600;
+  margin-bottom: 6px;
+  background-color: #f8f9fa;
+}
+
+.category-checkbox.level-1 {
+  margin-left: 24px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.category-checkbox.level-2 {
+  margin-left: 48px;
+  font-weight: normal;
+  margin-bottom: 3px;
+}
+
+.category-checkbox.level-3 {
+  margin-left: 72px;
+  font-weight: normal;
+  font-size: 0.95em;
+  margin-bottom: 2px;
+}
+
+.category-checkbox.level-4 {
+  margin-left: 96px;
+  font-weight: normal;
+  font-size: 0.9em;
+  margin-bottom: 2px;
+}
+
+/* Estilos para categorías padre */
+.category-checkbox.has-children {
+  border-left: 3px solid #0073aa;
+  background-color: #f7f7f7;
+}
+
+.category-checkbox.has-children.level-0 {
+  background-color: #e8f4f8;
+}
+
+/* Estilos para checkboxes */
+.category-input {
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.category-input.parent-category {
+  accent-color: #0073aa;
+}
+
+/* Estados de selección */
+.category-checkbox.selected {
+  background-color: #e8f4f8;
+  border-left-color: #00a32a;
+}
+
+.category-checkbox.partially-selected {
+  background-color: #fff2e8;
+  border-left-color: #f56e28;
+}
+
+/* Nombre de categoría */
+.category-name {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+
+/* Indicador visual para categorías con hijos */
+.category-checkbox.has-children .category-name::before {
+  content: "▼";
+  font-size: 0.7em;
+  margin-right: 5px;
+  color: #666;
+  opacity: 0.7;
+}
+
+.remove-discount {
+  color: #dc3232;
+  margin-left: 10px;
+}
+
+.add-quantity-discount,
+.add-total-price-discount {
+  margin: 10px 0;
+}
+
+.description {
+  color: #666;
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+.price-range-inputs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.price-input-wrapper {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.price-input-wrapper .currency-symbol {
+  position: absolute;
+  left: 8px;
+  color: #666;
+}
+
+.price-input-wrapper input {
+  padding-left: 25px !important;
+  width: 100px !important;
+}
+
+.discount-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.percentage-input-wrapper {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+}
+
+.percentage-input-wrapper input {
+  width: 70px !important;
+  margin-right: 5px !important;
+}
+
+.percentage-symbol {
+  color: #666;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 782px) {
+  .price-range-inputs,
+  .discount-input {
+    flex-basis: 100%;
+  }
+
+  .price-input-wrapper input,
+  .percentage-input-wrapper input {
+    width: 100% !important;
+  }
+
+  .wcdpc-form-row {
+    padding: 10px;
+  }
+
+  .wcdpc-form-row input[type="number"] {
+    width: 100%;
+    margin: 5px 0;
+  }
+
+  .wcdpc-form-row label {
+    display: block;
+    margin: 10px 0 5px;
+  }
+
+  .category-checkbox {
+    display: block;
+    margin: 10px 0;
+  }
+
+  .remove-discount {
+    display: block;
+    margin: 10px 0;
+  }
+}
+
+/* ... resto de estilos con el prefijo wcdpc- ... */
+
+.discount-range-info {
+  margin-top: 10px;
+  padding: 8px;
+  background-color: #f8f8f8;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.original-price del {
+  color: #999;
+  font-size: 0.9em;
+  text-decoration: line-through;
+}
+
+.discounted-price {
+  color: #d63638;
+  font-weight: bold;
+  margin-left: 5px;
+}
+
+.discount-badge {
+  background-color: #d63638;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.8em;
+  margin-left: 8px;
+}
+
+.box-pricing .total-price del {
+  color: #999;
+  margin-right: 5px;
+}
+
+.discount-badge {
+  color: #d63638;
+  margin-left: 5px;
+}
+
+.discount-range-info {
+  margin-top: 10px;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.box-pricing .total-price del,
+.box-pricing .unit-price del {
+  color: #999;
+  margin-right: 10px; /* Aumentar el espacio después del precio tachado */
+}
+
+.discount-badge {
+  background-color: #dc3545; /* Fondo rojo */
+  color: white; /* Texto blanco */
+  padding: 2px 8px; /* Padding interno */
+  border-radius: 3px; /* Bordes redondeados */
+  margin-left: 10px; /* Espacio antes del badge */
+  font-size: 0.9em; /* Tamaño de texto ligeramente menor */
+}
+
+.discount-range-info {
+  margin-top: 10px;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.price-wrapper {
+  display: inline-block;
+}
+
+.price-wrapper.discounted-price {
+  margin-left: 5px; /* Espacio después del precio original */
+}
